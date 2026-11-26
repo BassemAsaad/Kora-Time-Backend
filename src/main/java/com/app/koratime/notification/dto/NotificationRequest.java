@@ -16,7 +16,12 @@ public record NotificationRequest(
         String referenceType
 ) {
 
-    public static NotificationRequest of(User recipient, NotificationType type, String title, String body) {
+    public static NotificationRequest of(
+            User recipient,
+            NotificationType type,
+            String title,
+            String body
+    ) {
         return NotificationRequest.builder()
                 .recipient(recipient)
                 .type(type)

@@ -61,6 +61,17 @@ public class CloudinaryStorageService implements StorageService{
         }
     }
 
+    @Override
+    public void deleteFolder(String folder) {
+        try {
+            cloudinary.api().deleteResourcesByPrefix(folder + "/", ObjectUtils.emptyMap());
+            cloudinary.api().deleteFolder(folder, ObjectUtils.emptyMap());
+            log.info("Cloudinary folder deleted — {}", folder);
+        } catch (Exception e) {
+            log.error("Cloudinary folder deletion failed for {}: {}", folder, e.getMessage());
+        }
+    }
+
     private void validate(MultipartFile file) {
         if (file.isEmpty()) {
             throw new BusinessViolatedException("File is empty");

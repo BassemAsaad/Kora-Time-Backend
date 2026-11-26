@@ -1,5 +1,6 @@
 package com.app.koratime.stadium.service;
 
+import com.app.koratime.stadium.dto.ImageResponse;
 import com.app.koratime.stadium.dto.StadiumRequest;
 import com.app.koratime.stadium.dto.StadiumResponse;
 import com.app.koratime.stadium.dto.StadiumSummary;
@@ -22,7 +23,7 @@ public interface StadiumService {
 
     void delete(UUID stadiumId);
 
-    StadiumResponse addImage(UUID stadiumId, MultipartFile image);
+    ImageResponse addImage(UUID stadiumId, MultipartFile image);
 
     void deleteImage(UUID stadiumId, UUID imageId);
 

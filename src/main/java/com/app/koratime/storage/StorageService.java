@@ -16,6 +16,12 @@ public interface StorageService {
      */
     void delete(String publicId);
 
+    /**
+     * Permanently deletes a folder with all its data from Cloudinary.
+     * @param folder the path of all resources for example STADIUM_IMAGES_FOLDER + stadiumId
+     */
+    void deleteFolder(String folder);
+
     record UploadResult(
             String url,
             String publicId

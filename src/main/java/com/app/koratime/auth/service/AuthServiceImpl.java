@@ -76,7 +76,7 @@ public class AuthServiceImpl implements AuthService {
         User user = UserFactory.buildUser(
                 request.firstName(),
                 request.lastName(),
-                request.email(),
+                request.email().toLowerCase(),
                 passwordEncoder.encode(request.password()),
                 request.phoneNumber(),
                 request.role()
@@ -107,7 +107,7 @@ public class AuthServiceImpl implements AuthService {
     public AuthResponse login(@NonNull LoginRequest request) {
 
         Authentication authentication = authManager.authenticate(
-                new UsernamePasswordAuthenticationToken(request.email(), request.password())
+                new UsernamePasswordAuthenticationToken(request.email().toLowerCase(), request.password())
         );
 
         UserPrincipal principal = (UserPrincipal) authentication.getPrincipal();

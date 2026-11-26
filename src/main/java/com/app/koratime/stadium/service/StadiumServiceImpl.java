@@ -3,6 +3,7 @@ package com.app.koratime.stadium.service;
 import com.app.koratime.common.exception.BusinessViolatedException;
 import com.app.koratime.common.exception.ResourceNotFoundException;
 import com.app.koratime.common.security.SecurityUtils;
+import com.app.koratime.stadium.dto.ImageResponse;
 import com.app.koratime.stadium.dto.StadiumRequest;
 import com.app.koratime.stadium.dto.StadiumResponse;
 import com.app.koratime.stadium.dto.StadiumSummary;
@@ -128,12 +129,13 @@ public class StadiumServiceImpl implements  StadiumService {
         stadium.getImages().forEach(img -> storageService.delete(img.getPublicId()));
 
         stadiumRepo.delete(stadium);
+        storageService.deleteFolder(STADIUM_IMAGES_FOLDER + stadium.getId());
         log.info("Stadium deleted — id: {}", stadium.getId());
     }
 
     @Transactional
     @Override
-    public StadiumResponse addImage(UUID stadiumId, MultipartFile file) {
+    public ImageResponse addImage(UUID stadiumId, MultipartFile file) {
         Stadium stadium = requireOwnership(stadiumId);
 
         long imageCount = imageRepo.countByStadiumId(stadiumId);
@@ -150,9 +152,11 @@ public class StadiumServiceImpl implements  StadiumService {
                 .publicId(uploadResult.publicId())
                 .build();
         StadiumImage savedImage = imageRepo.save(image);
-        log.info("Stadium image added — id: {}", savedImage.getId());
 
-        return stadiumMapper.toResponse(stadium);
+        log.info("Stadium image added — imageId: {}, stadiumId: {}, by: {}",
+                savedImage.getId(), stadiumId, SecurityUtils.getCurrentUserId());
+
+        return ImageResponse.fromStadiumImage(savedImage);
     }
 
     @Transactional

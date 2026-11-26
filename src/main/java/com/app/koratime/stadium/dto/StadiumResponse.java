@@ -21,7 +21,7 @@ public record StadiumResponse(
         Double longitude,
         String address,
         String city,
-        List<String> imageUrls,
+        List<ImageResponse> images,
         Set<DayOfWeek> operatingDays,
         double averageRating,
         int reviewCount,

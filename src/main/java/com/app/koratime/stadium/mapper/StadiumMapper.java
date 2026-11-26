@@ -1,5 +1,6 @@
 package com.app.koratime.stadium.mapper;
 
+import com.app.koratime.stadium.dto.ImageResponse;
 import com.app.koratime.stadium.dto.StadiumRequest;
 import com.app.koratime.stadium.dto.StadiumResponse;
 import com.app.koratime.stadium.dto.StadiumSummary;
@@ -34,7 +35,7 @@ public interface StadiumMapper {
             target = "managerName",
             expression  = "java(stadium.getManager().getFirstName() + ' ' + stadium.getManager().getLastName())"
     )
-    @Mapping(target = "imageUrls", expression  = "java(toImageUrls(stadium.getImages()))")
+    @Mapping(target = "images", expression  = "java(toImages(stadium.getImages()))")
     @Mapping(target = "averageRating", constant = "0.0")
     @Mapping(target = "reviewCount",   constant = "0")
     @Mapping(target = "favourite",     constant = "false")
@@ -44,9 +45,11 @@ public interface StadiumMapper {
     @Mapping(target = "averageRating", constant = "0.0")
     StadiumSummary toSummary(Stadium stadium);
 
-    default List<String> toImageUrls(List<StadiumImage> images) {
+    default List<ImageResponse> toImages(List<StadiumImage> images) {
+        if (images == null) return List.of();
+
         return images.stream()
-                .map(StadiumImage::getImageUrl)
+                .map(ImageResponse::fromStadiumImage)
                 .toList();
     }
 }

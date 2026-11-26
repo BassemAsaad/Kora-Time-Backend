@@ -7,6 +7,7 @@ import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 import java.util.UUID;
 
 @Entity
@@ -42,11 +43,11 @@ public class StadiumImage {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof StadiumImage other)) return false;
-        return id != null && id.equals(other.id);
+        return getId() != null && Objects.equals(getId(), other.getId());
     }
 
     @Override
     public int hashCode() {
-        return id.hashCode();
+        return getClass().hashCode();
     }
 }

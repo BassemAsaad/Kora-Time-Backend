@@ -71,7 +71,7 @@ public class Stadium {
     private boolean cancellationPenaltyEnable = false;
 
     @Builder.Default
-    @OneToMany(mappedBy = "stadium", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToMany(mappedBy = "stadium", cascade = CascadeType.REMOVE, fetch = FetchType.LAZY)
     private List<StadiumImage> images = new ArrayList<>();
 
     @Builder.Default
@@ -93,7 +93,7 @@ public class Stadium {
         return manager.getId().equals(userId);
     }
 
-    public boolean isOpenTo(DayOfWeek day) {
+    public boolean isOpenOn(DayOfWeek day) {
         return operatingDays.contains(day);
     }
 
@@ -101,12 +101,12 @@ public class Stadium {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof Stadium other)) return false;
-        return id != null && id.equals(other.id);
+        return getId() != null && Objects.equals(getId(), other.getId());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        return getClass().hashCode();
     }
 
 }

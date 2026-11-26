@@ -1,6 +1,7 @@
 package com.app.koratime.stadium.controller;
 
 import com.app.koratime.common.response.ApiResponse;
+import com.app.koratime.stadium.dto.ImageResponse;
 import com.app.koratime.stadium.dto.StadiumRequest;
 import com.app.koratime.stadium.dto.StadiumResponse;
 import com.app.koratime.stadium.dto.StadiumSummary;
@@ -82,20 +83,20 @@ public class StadiumController {
                 .ok(ApiResponse.success("Stadium deleted successfully"));
     }
 
-    @PostMapping("/{stadiumId}/images")
+    @PostMapping("/{stadiumId}/image")
     @PreAuthorize("hasRole('MANAGER')")
     @Operation(summary = "Add an image to a stadium (owner manager only)")
-    public ResponseEntity<ApiResponse<StadiumResponse>> addImage(
+    public ResponseEntity<ApiResponse<ImageResponse>> addImage(
             @PathVariable String stadiumId,
             @RequestParam("image") @Valid MultipartFile file
     ) {
-        StadiumResponse response = stadiumService.addImage(UUID.fromString(stadiumId), file);
+        ImageResponse response = stadiumService.addImage(UUID.fromString(stadiumId), file);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(ApiResponse.success("Image uploaded successfully", response));
     }
 
-    @DeleteMapping("/{stadiumId}/images/{imageId}")
+    @DeleteMapping("/{stadiumId}/image/{imageId}")
     @PreAuthorize("hasRole('MANAGER')")
     @Operation(summary = "Delete an image from a stadium")
     public ResponseEntity<ApiResponse<Void>> deleteImage(

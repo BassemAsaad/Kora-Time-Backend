@@ -59,12 +59,12 @@ public class Notification {
     public boolean equals(Object o) {
         if (this == o) return true;
         if (!(o instanceof Notification other)) return false;
-        return id != null && id.equals(other.id);
+        return getId() != null && Objects.equals(getId(), other.getId());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(id);
+        return getClass().hashCode();
     }
 
 }
