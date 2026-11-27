@@ -49,10 +49,12 @@ public record StadiumRequest(
 
         Set<DayOfWeek> operatingDays,
 
+        @NotNull
         @Min(value = 0, message = "Cancellation hours must be between 0 and 48")
         @Max(value = 48, message = "Cancellation hours must be between 0 and 48")
         int cancellationWindowHours,
 
+        @NotNull
         boolean cancellationPenaltyEnabled
 ) {
 }

@@ -1,14 +1,9 @@
 package com.app.koratime.stadium.mapper;
 
-import com.app.koratime.stadium.dto.ImageResponse;
-import com.app.koratime.stadium.dto.StadiumRequest;
-import com.app.koratime.stadium.dto.StadiumResponse;
-import com.app.koratime.stadium.dto.StadiumSummary;
+import com.app.koratime.stadium.dto.*;
 import com.app.koratime.stadium.model.Stadium;
 import com.app.koratime.stadium.model.StadiumImage;
-import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
-import org.mapstruct.MappingTarget;
+import org.mapstruct.*;
 
 import java.util.List;
 
@@ -29,6 +24,19 @@ public interface StadiumMapper {
     @Mapping(target = "updatedAt", ignore = true)
     void updateEntity(StadiumRequest request, @MappingTarget Stadium stadium);
 
+    @BeanMapping(
+            nullValuePropertyMappingStrategy =
+                    NullValuePropertyMappingStrategy.IGNORE
+    )
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "manager", ignore = true)
+    @Mapping(target = "images", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
+    @Mapping(target = "updatedAt", ignore = true)
+    void patchEntity(
+            UpdateStadiumRequest request,
+            @MappingTarget Stadium stadium
+    );
 
     @Mapping(target = "managerId", source = "manager.id")
     @Mapping(

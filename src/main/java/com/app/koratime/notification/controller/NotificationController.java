@@ -3,7 +3,6 @@ package com.app.koratime.notification.controller;
 import com.app.koratime.common.response.ApiResponse;
 import com.app.koratime.notification.dto.NotificationResponse;
 import com.app.koratime.notification.service.NotificationInboxService;
-import com.app.koratime.notification.service.NotificationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -38,10 +37,10 @@ public class NotificationController {
         return ResponseEntity.ok(ApiResponse.success(inboxService.unreadCount()));
     }
 
-    @PutMapping("/{id}/read")
+    @PutMapping("/{notificationId}/read")
     @Operation(summary = "Mark a single notification as read")
-    public ResponseEntity<ApiResponse<Void>> markAsRead(@PathVariable String id) {
-        inboxService.markAsRead(UUID.fromString(id));
+    public ResponseEntity<ApiResponse<Void>> markAsRead(@PathVariable UUID notificationId) {
+        inboxService.markAsRead(notificationId);
         return ResponseEntity.ok(ApiResponse.success("Notification marked as read"));
     }
 

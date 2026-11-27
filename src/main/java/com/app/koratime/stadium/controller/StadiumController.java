@@ -1,10 +1,7 @@
 package com.app.koratime.stadium.controller;
 
 import com.app.koratime.common.response.ApiResponse;
-import com.app.koratime.stadium.dto.ImageResponse;
-import com.app.koratime.stadium.dto.StadiumRequest;
-import com.app.koratime.stadium.dto.StadiumResponse;
-import com.app.koratime.stadium.dto.StadiumSummary;
+import com.app.koratime.stadium.dto.*;
 import com.app.koratime.stadium.service.StadiumService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,8 +16,6 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.time.DayOfWeek;
-import java.util.Set;
 import java.util.UUID;
 
 @RestController
@@ -42,8 +37,8 @@ public class StadiumController {
 
     @GetMapping("/{stadiumId}")
     @Operation(summary = "Get stadium by id")
-    public ResponseEntity<ApiResponse<StadiumResponse>> getById(@PathVariable String stadiumId) {
-        StadiumResponse response = stadiumService.getById(UUID.fromString(stadiumId));
+    public ResponseEntity<ApiResponse<StadiumResponse>> getById(@PathVariable UUID stadiumId) {
+        StadiumResponse response = stadiumService.getById(stadiumId);
         return ResponseEntity
                 .ok(ApiResponse.success(response));
     }
@@ -66,10 +61,22 @@ public class StadiumController {
     @PreAuthorize("hasRole('MANAGER')")
     @Operation(summary = "Update stadium details (owner manager only)")
     public ResponseEntity<ApiResponse<StadiumResponse>> update(
-            @PathVariable String stadiumId,
+            @PathVariable UUID stadiumId,
             @Valid @RequestBody StadiumRequest stadiumRequest
     ) {
-        StadiumResponse response = stadiumService.update(UUID.fromString(stadiumId), stadiumRequest);
+        StadiumResponse response = stadiumService.update(stadiumId, stadiumRequest);
+        return ResponseEntity
+                .ok(ApiResponse.success("Stadium updated successfully", response));
+    }
+
+    @PatchMapping("/{stadiumId}")
+    @PreAuthorize("hasRole('MANAGER')")
+    @Operation(summary = "Partially update stadium details (owner manager only)")
+    public ResponseEntity<ApiResponse<StadiumResponse>> patch(
+            @PathVariable UUID stadiumId,
+            @Valid @RequestBody UpdateStadiumRequest updateStadiumRequest
+    ) {
+        StadiumResponse response = stadiumService.patch(stadiumId, updateStadiumRequest);
         return ResponseEntity
                 .ok(ApiResponse.success("Stadium updated successfully", response));
     }
@@ -77,8 +84,8 @@ public class StadiumController {
     @DeleteMapping("/{stadiumId}")
     @PreAuthorize("hasRole('MANAGER')")
     @Operation(summary = "Delete a stadium and all its images (owner manager only)")
-    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable String stadiumId) {
-        stadiumService.delete(UUID.fromString(stadiumId));
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable UUID stadiumId) {
+        stadiumService.delete(stadiumId);
         return ResponseEntity
                 .ok(ApiResponse.success("Stadium deleted successfully"));
     }
@@ -87,10 +94,10 @@ public class StadiumController {
     @PreAuthorize("hasRole('MANAGER')")
     @Operation(summary = "Add an image to a stadium (owner manager only)")
     public ResponseEntity<ApiResponse<ImageResponse>> addImage(
-            @PathVariable String stadiumId,
+            @PathVariable UUID stadiumId,
             @RequestParam("image") @Valid MultipartFile file
     ) {
-        ImageResponse response = stadiumService.addImage(UUID.fromString(stadiumId), file);
+        ImageResponse response = stadiumService.addImage(stadiumId, file);
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(ApiResponse.success("Image uploaded successfully", response));
@@ -100,10 +107,10 @@ public class StadiumController {
     @PreAuthorize("hasRole('MANAGER')")
     @Operation(summary = "Delete an image from a stadium")
     public ResponseEntity<ApiResponse<Void>> deleteImage(
-            @PathVariable String stadiumId,
+            @PathVariable UUID stadiumId,
             @PathVariable String imageId
     ) {
-        stadiumService.deleteImage(UUID.fromString(stadiumId), UUID.fromString(imageId));
+        stadiumService.deleteImage(stadiumId, UUID.fromString(imageId));
         return ResponseEntity
                 .ok(ApiResponse.success("Image deleted successfully"));
     }
@@ -112,10 +119,10 @@ public class StadiumController {
     @PreAuthorize("hasRole('MANAGER')")
     @Operation(summary = "Set which days of the week the stadium is open")
     public ResponseEntity<ApiResponse<StadiumResponse>> updateOperatingDays(
-            @PathVariable String stadiumId,
-            @RequestBody Set<DayOfWeek> operatingDays
+            @PathVariable UUID stadiumId,
+            @RequestBody UpdateOperatingDaysRequest operatingDays
     ) {
-        StadiumResponse response = stadiumService.updateOperatingDays(UUID.fromString(stadiumId), operatingDays);
+        StadiumResponse response = stadiumService.updateOperatingDays(stadiumId, operatingDays);
         return ResponseEntity
                 .ok(ApiResponse.success("Operating days updated successfully", response));
     }

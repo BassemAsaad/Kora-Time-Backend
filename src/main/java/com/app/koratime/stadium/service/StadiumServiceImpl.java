@@ -3,10 +3,7 @@ package com.app.koratime.stadium.service;
 import com.app.koratime.common.exception.BusinessViolatedException;
 import com.app.koratime.common.exception.ResourceNotFoundException;
 import com.app.koratime.common.security.SecurityUtils;
-import com.app.koratime.stadium.dto.ImageResponse;
-import com.app.koratime.stadium.dto.StadiumRequest;
-import com.app.koratime.stadium.dto.StadiumResponse;
-import com.app.koratime.stadium.dto.StadiumSummary;
+import com.app.koratime.stadium.dto.*;
 import com.app.koratime.stadium.mapper.StadiumMapper;
 import com.app.koratime.stadium.model.Stadium;
 import com.app.koratime.stadium.model.StadiumImage;
@@ -120,6 +117,18 @@ public class StadiumServiceImpl implements  StadiumService {
         return stadiumMapper.toResponse(stadium);
     }
 
+    @Transactional
+    @Override
+    public StadiumResponse patch(UUID stadiumId, UpdateStadiumRequest request) {
+        Stadium stadium = requireOwnership(stadiumId);
+
+        stadiumMapper.patchEntity(request, stadium);
+
+        validateOpeningAndClosingHours(stadium.getOpeningHour(), stadium.getClosingHour());
+        log.info("Stadium partially updated — id: {}", stadium.getId());
+
+        return stadiumMapper.toResponse(stadium);
+    }
 
     @Transactional
     @Override
@@ -175,9 +184,9 @@ public class StadiumServiceImpl implements  StadiumService {
 
     @Transactional
     @Override
-    public StadiumResponse updateOperatingDays(UUID stadiumId, Set<DayOfWeek> days) {
+    public StadiumResponse updateOperatingDays(UUID stadiumId, UpdateOperatingDaysRequest days) {
         Stadium stadium = requireOwnership(stadiumId);
-        stadium.setOperatingDays(days != null ? days : Set.of());
+        stadium.setOperatingDays(days.operatingDays() != null ? days.operatingDays() : Set.of());
 
         log.info("Stadium operating days updated — id: {}", stadium.getId());
 
